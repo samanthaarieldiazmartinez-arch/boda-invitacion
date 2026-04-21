@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Boda</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #fdf7f2, #f8ebe3);
+      color: #5a4636;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: white;
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    header .contenido {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      margin: 8px 0;
+    }
+
+    section {
+      padding: 70px 20px;
+    }
+
+    .frase {
+      font-size: 1.4rem;
+      font-style: italic;
+      max-width: 800px;
+      margin: auto;
+      color: #7a5c46;
+    }
+
+    .detalles {
+      background: #fffaf7;
+    }
+
+    .detalles h2,
+    .cuenta h2,
+    .rsvp h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #8b6b52;
+    }
+
+    .card {
+      max-width: 700px;
+      margin: 20px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .contador {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .tiempo {
+      background: white;
+      padding: 20px;
+      min-width: 100px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .tiempo span {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+      color: #a1765d;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 28px;
+      background: #b68b6d;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #9b7358;
+    }
+
+    footer {
+      background: #8b6b52;
+      color: white;
+      padding: 25px 15px;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.7rem;
+      }
+
+      header p {
+        font-size: 1.1rem;
+      }
+
+      .frase {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenido">
+      <p>Nos casamos</p>
+      <h1>Andrea & Daniel</h1>
+      <p>Con mucha alegría queremos invitarte a compartir este día tan especial con nosotros</p>
+      <p>15 de noviembre de 2026</p>
+    </div>
+  </header>
+
+  <section>
+    <p class="frase">
+      “El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.”
+    </p>
+  </section>
+
+  <section class="detalles">
+    <h2>Detalles del Evento</h2>
+
+    <div class="card">
+      <h3>Ceremonia</h3>
+      <p><strong>Fecha:</strong> 15 de noviembre de 2026</p>
+      <p><strong>Hora:</strong> 5:00 PM</p>
+      <p><strong>Lugar:</strong> Jardín Los Olivos, Puebla, México</p>
+    </div>
+
+    <div class="card">
+      <h3>Recepción</h3>
+      <p><strong>Hora:</strong> 7:00 PM</p>
+      <p><strong>Lugar:</strong> Salón Los Encinos, Puebla, México</p>
+    </div>
+  </section>
+
+  <section class="cuenta">
+    <h2>Faltan</h2>
+    <div class="contador">
+      <div class="tiempo">
+        <span id="dias">0</span>
+        días
+      </div>
+      <div class="tiempo">
+        <span id="horas">0</span>
+        horas
+      </div>
+      <div class="tiempo">
+        <span id="minutos">0</span>
+        min
+      </div>
+      <div class="tiempo">
+        <span id="segundos">0</span>
+        seg
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp">
+    <h2>Confirmación de Asistencia</h2>
+    <p>Nos encantará compartir este momento contigo.</p>
+    <a class="btn" href="https://wa.me/5210000000000" target="_blank">Confirmar asistencia</a>
+  </section>
+
+  <footer>
+    <p>Gracias por ser parte de nuestra historia ❤️</p>
+  </footer>
+
+  <script>
+    const fechaBoda = new Date("Nov 15, 2026 17:00:00").getTime();
+
+    const contador = setInterval(function () {
+      const ahora = new Date().getTime();
+      const distancia = fechaBoda - ahora;
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+      document.getElementById("dias").innerText = dias;
+      document.getElementById("horas").innerText = horas;
+      document.getElementById("minutos").innerText = minutos;
+      document.getElementById("segundos").innerText = segundos;
+
+      if (distancia < 0) {
+        clearInterval(contador);
+        document.querySelector(".cuenta").innerHTML = "<h2>¡Hoy es el gran día!</h2>";
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
